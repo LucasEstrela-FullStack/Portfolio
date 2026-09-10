@@ -1,0 +1,234 @@
+.sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: var(--sidebar-width);
+  padding: 32px 22px 22px;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--border);
+  background: var(--background);
+  z-index: 30;
+}
+.identity {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.avatar {
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #294437;
+  border-radius: 13px;
+  color: var(--accent);
+  background: #14231d;
+  box-shadow: inset 0 0 14px #72e4ac0c;
+}
+.identity strong {
+  font-size: 14px;
+  font-weight: 600;
+}
+.identity small {
+  display: block;
+  color: var(--muted);
+  font-size: 9px;
+  margin-top: 3px;
+}
+.navigation {
+  display: grid;
+  gap: 6px;
+  margin-top: 35px;
+}
+.nav-link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 11px 13px;
+  min-height: 44px;
+  border-radius: 7px;
+  font-size: 12px;
+  color: #bcbcc4;
+}
+.nav-link svg,
+.nav-link > span:not(.nav-active) {
+  position: relative;
+  z-index: 1;
+}
+.nav-link:hover {
+  color: var(--text);
+  background: #ffffff05;
+}
+.nav-link[aria-current] {
+  color: var(--text);
+}
+.nav-active {
+  position: absolute;
+  inset: 0;
+  border-radius: 7px;
+  background: var(--surface-hover);
+  border: 1px solid #ffffff04;
+}
+.social-links {
+  margin-top: 40px;
+}
+.social-links .eyebrow {
+  margin-bottom: 10px;
+}
+.social-links a {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-size: 12px;
+  min-height: 36px;
+  color: #bcbcc4;
+}
+.social-links a svg:last-child {
+  margin-left: auto;
+  color: #666670;
+}
+.social-links a:hover {
+  color: var(--accent);
+}
+.sidebar-note {
+  margin-top: auto;
+  padding-top: 30px;
+  font-size: 9px;
+  color: var(--muted);
+}
+.sidebar-note .status-dot {
+  margin-right: 7px;
+  width: 5px;
+  height: 5px;
+}
+.sidebar-note small {
+  display: block;
+  margin-top: 9px;
+  font-size: 9px;
+  color: #777782;
+}
+.main-shell {
+  margin-left: var(--sidebar-width);
+  min-height: 100vh;
+  background-image:
+    radial-gradient(ellipse 460px 350px at 38% 0%, #124c292e, transparent 75%),
+    linear-gradient(#ffffff03 1px, transparent 1px);
+  background-size:
+    auto,
+    40px 40px;
+}
+.page-content {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: 68px 0 60px;
+  min-height: 70vh;
+}
+.page-content:focus {
+  outline: none;
+}
+.site-footer {
+  position: relative;
+  border-top: 1px solid var(--border);
+  padding: 56px 24px 40px;
+  text-align: center;
+  overflow: hidden;
+}
+.footer-word {
+  display: block;
+  font-size: clamp(54px, 8vw, 112px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.07em;
+  color: transparent;
+  -webkit-text-stroke: 1px #ffffff0e;
+  mask-image: linear-gradient(#000, transparent);
+  user-select: none;
+}
+.site-footer a {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 12px;
+  font-size: 17px;
+}
+.site-footer a:hover {
+  color: var(--accent);
+}
+.site-footer p {
+  margin-top: 12px;
+  font-size: 10px;
+  color: var(--muted);
+}
+@media (min-width: 1600px) {
+  :root {
+    --content-width: 820px;
+  }
+  .page-content {
+    padding-top: 88px;
+  }
+}
+@media (max-width: 1150px) {
+  .page-content {
+    margin: 0 48px;
+  }
+}
+@media (max-width: 800px) {
+  .sidebar {
+    position: static;
+    width: auto;
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+    padding: 20px 24px;
+  }
+  .navigation {
+    position: fixed;
+    z-index: 40;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    left: 12px;
+    right: 12px;
+    display: flex;
+    justify-content: space-between;
+    gap: 2px;
+    margin: 0 auto;
+    padding: 6px;
+    border: 1px solid #ffffff16;
+    border-radius: 14px;
+    background: #18181bef;
+    backdrop-filter: blur(14px);
+    max-width: 470px;
+    box-shadow: 0 12px 36px #0008;
+  }
+  .nav-link {
+    flex: 1;
+    justify-content: center;
+    flex-direction: column;
+    padding: 8px 2px;
+    gap: 5px;
+    min-width: 0;
+    font-size: 8px;
+    line-height: 1.2;
+  }
+  .nav-link svg {
+    width: 18px;
+    height: 18px;
+  }
+  .nav-active {
+    border-radius: 9px;
+  }
+  .social-links,
+  .sidebar-note {
+    display: none;
+  }
+  .main-shell {
+    margin-left: 0;
+  }
+  .page-content {
+    margin: 0 auto;
+    padding: 44px 24px 48px;
+    max-width: 680px;
+  }
+  .site-footer {
+    padding-bottom: 118px;
+  }
+}
