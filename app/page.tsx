@@ -13,7 +13,7 @@ export default function HomePage() {
         <h1>
           Olá, eu sou{" "}
           <span className="name-highlight">
-            Lucas
+            {profile.shortName}
             <span className="selection-corner" />
           </span>
         </h1>
