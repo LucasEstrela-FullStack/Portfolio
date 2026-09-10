@@ -7,8 +7,10 @@ export function Entrance({ children }: { children: ReactNode }) {
   return (
     <motion.div
       initial={false}
-      animate={{ y: reduceMotion ? 0 : [12, 0] }}
-      transition={{ duration: 0.4, ease: "easeOut" }}
+      animate={
+        reduceMotion ? { y: 0, opacity: 1 } : { y: [16, 0], opacity: [0.6, 1] }
+      }
+      transition={{ duration: 0.5, ease: "easeOut" }}
     >
       {children}
     </motion.div>
