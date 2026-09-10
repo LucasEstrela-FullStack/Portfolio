@@ -1,36 +1,47 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Lucas Estrela · Portfólio
 
-## Getting Started
+Portfólio pessoal em Next.js App Router, TypeScript e React. Visual inspirado na estrutura do portfólio de referência: fundo preto, fonte Geist Mono local, navegação lateral e acentos verdes.
 
-First, run the development server:
+## Desenvolvimento
 
-```bash
+```sh
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Verificação
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```sh
+npm run lint
+npm run format:check
+npm run build
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Organização
 
-## Learn More
+- `app/`: páginas, metadados e composição do layout.
+- `components/layout/`: navegação e rodapé compartilhados.
+- `components/projects/`: apresentação dos projetos.
+- `components/ui/`: título de página e animação de entrada.
+- `content/portfolio.ts`: dados pessoais, projetos, experiência e tecnologias.
+- `styles/`: tokens, estrutura responsiva e estilos de conteúdo.
+- `lib/metadata.ts`: metadados específicos de cada rota.
 
-To learn more about Next.js, take a look at the following resources:
+Páginas e conteúdo são Server Components. Apenas navegação animada e transição de entrada usam Client Components. Motion respeita a preferência por movimento reduzido. Conteúdo permanece visível sem JavaScript. Não há formulário que simula envio.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+As capas são ilustrações editoriais, não capturas dos produtos. Fontes dos dados profissionais: `CONTENT-SOURCES.md`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Publicação e SEO
 
-## Deploy on Vercel
+Defina `NEXT_PUBLIC_SITE_URL` com o domínio definitivo (por exemplo, `https://seu-dominio.com`) antes do build. Isso habilita canonical e sitemap para as seis páginas. O projeto inclui metadados por rota e dados estruturados Person. Nunca use o domínio do site de referência.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Convenção de commits
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Use `tipo(escopo): descrição`, por exemplo:
+
+- `feat(portfolio): add project pages`
+- `fix(navigation): correct mobile focus`
+- `refactor(content): centralize profile data`
+- `docs(readme): document local setup`
+
+Prefira mudanças pequenas e coesas. Formate com `npm run format` antes de verificar e criar commits.
