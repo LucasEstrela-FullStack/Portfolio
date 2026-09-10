@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, GitBranch, Code2 } from "lucide-react";
 import { profile, projects } from "@/content/portfolio";
@@ -48,9 +49,11 @@ export default function HomePage() {
       <section aria-labelledby="featured-title">
         <div className="section-title">
           <h2 id="featured-title">Projeto em destaque</h2>
-          <Link href="/projetos">
-            Todos os projetos <ArrowRight size={16} />
-          </Link>
+          <Button asChild variant="ghost" size="sm">
+            <Link href="/projetos">
+              Todos os projetos <ArrowRight size={16} />
+            </Link>
+          </Button>
         </div>
         <ProjectCard project={projects[0]} />
       </section>
@@ -61,9 +64,11 @@ export default function HomePage() {
           Da robótica aos hackathons, levo a colaboração para cada projeto. No
           NASA Space Apps, nossa equipe conquistou o segundo lugar.
         </p>
-        <Link className="inline-link" href="/sobre">
-          Um pouco sobre mim <ArrowRight size={16} />
-        </Link>
+        <Button asChild variant="outline">
+          <Link href="/sobre">
+            Um pouco sobre mim <ArrowRight size={16} />
+          </Link>
+        </Button>
       </section>
     </>
   );
