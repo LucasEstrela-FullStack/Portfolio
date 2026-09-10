@@ -1,3 +1,4 @@
+import { Reveal } from "@/components/ui/reveal";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, GitBranch, Code2 } from "lucide-react";
@@ -57,19 +58,21 @@ export default function HomePage() {
         </div>
         <ProjectCard project={projects[0]} />
       </section>
-      <section className="home-note">
-        <span className="eyebrow">Além do trabalho</span>
-        <h2>Aprender também é construir junto.</h2>
-        <p>
-          Da robótica aos hackathons, levo a colaboração para cada projeto. No
-          NASA Space Apps, nossa equipe conquistou o segundo lugar.
-        </p>
-        <Button asChild variant="outline">
-          <Link href="/sobre">
-            Um pouco sobre mim <ArrowRight size={16} />
-          </Link>
-        </Button>
-      </section>
+      <Reveal>
+        <section className="home-note">
+          <span className="eyebrow">Além do trabalho</span>
+          <h2>Aprender também é construir junto.</h2>
+          <p>
+            Da robótica aos hackathons, levo a colaboração para cada projeto. No
+            NASA Space Apps, nossa equipe conquistou o segundo lugar.
+          </p>
+          <Button asChild variant="outline">
+            <Link href="/sobre">
+              Um pouco sobre mim <ArrowRight size={16} />
+            </Link>
+          </Button>
+        </section>
+      </Reveal>
     </>
   );
 }
