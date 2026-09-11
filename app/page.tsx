@@ -1,14 +1,26 @@
+import { ProfilePhoto } from "@/components/profile/profile-photo";
+import { ProjectGrid } from "@/components/projects/project-grid";
+import { PageSchema } from "@/components/seo/structured-data";
 import { Reveal } from "@/components/ui/reveal";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, GitBranch, Code2 } from "lucide-react";
-import { profile, projects } from "@/content/portfolio";
-import { ProjectCard } from "@/components/projects/project-card";
+import { profile, additionalProjects } from "@/content/portfolio";
+import { CaseFeature } from "@/components/projects/case-feature";
+import { servicePath } from "@/lib/routes";
 
 export default function HomePage() {
   return (
     <>
+      <PageSchema
+        name="Lucas Estrela — Desenvolvedor Full Stack em Cuiabá"
+        path="/"
+        type="WebPage"
+      />
       <header className="hero">
+        <div className="hero-portrait">
+          <ProfilePhoto aboveFold />
+        </div>
         <p className="eyebrow">
           <span className="status-dot" /> {profile.location}
         </p>
@@ -18,13 +30,18 @@ export default function HomePage() {
             {profile.shortName}
             <span className="selection-corner" />
           </span>
-        </h1>
-        <p className="hero-role">
-          Desenvolvedor{" "}
-          <span>
-            Full Stack
-            <Code2 size={23} aria-hidden="true" />
+          <span className="hero-role">
+            Desenvolvedor{" "}
+            <span>
+              Full Stack
+              <Code2 size={23} aria-hidden="true" />
+            </span>{" "}
+            em Cuiabá
           </span>
+        </h1>
+        <p className="hero-description">
+          Soluções web e mobile · Integrações · IA nos processos · Engenharia de
+          Software
         </p>
         <a
           className="connect-bar"
@@ -40,35 +57,47 @@ export default function HomePage() {
           </span>
         </a>
         <p className="hero-description">
-          Desenvolvo aplicações web, mobile e integrações. Hoje, construo
-          soluções na <Link href="/experiencia">WCOGEO</Link> e estudo
-          Engenharia de Software na <Link href="/sobre">Fatec Senai</Link>.
-          Gosto de entender o problema, escrever código simples e colocar a
-          solução para funcionar.
+          Sou programador e desenvolvedor Full Stack em Cuiabá. Desenvolvo
+          soluções web e mobile, crio integrações entre sistemas e coloco IA nos
+          processos. Hoje trabalho com interfaces, APIs e sistemas empresariais
+          na <Link href="/experiencia">WCOGEO</Link>.
+        </p>
+        <p className="hero-description">
+          Precisa de uma solução web ou mobile para o seu negócio, de um novo
+          site ou de melhorias no que já existe? Conheça minhas{" "}
+          <Link href={servicePath}>soluções digitais em Cuiabá</Link>.
         </p>
       </header>
       <section aria-labelledby="featured-title">
         <div className="section-title">
-          <h2 id="featured-title">Projeto em destaque</h2>
+          <h2 id="featured-title">Case de sucesso em destaque</h2>
           <Button asChild variant="ghost" size="sm">
             <Link href="/projetos">
               Todos os projetos <ArrowRight size={16} />
             </Link>
           </Button>
         </div>
-        <ProjectCard project={projects[0]} />
+        <CaseFeature />
+      </section>
+      <section className="profile-section">
+        <h2>Web, IA e integração na prática</h2>
+        <ProjectGrid projects={additionalProjects.slice(0, 2)} />
+        <Link className="inline-link" href="/sobre#certificacoes">
+          Conheça minhas certificações <ArrowRight size={16} />
+        </Link>
       </section>
       <Reveal>
         <section className="home-note">
           <span className="eyebrow">Além do trabalho</span>
           <h2>Aprender também é construir junto.</h2>
           <p>
-            Da robótica aos hackathons, levo a colaboração para cada projeto. No
-            NASA Space Apps, nossa equipe conquistou o segundo lugar.
+            Da robótica aos hackathons, levo a colaboração para cada projeto.
+            Com o AirMetrics, nossa equipe conquistou o 2º lugar no NASA Space
+            Apps Challenge Cuiabá 2025.
           </p>
           <Button asChild variant="outline">
-            <Link href="/sobre">
-              Um pouco sobre mim <ArrowRight size={16} />
+            <Link href="/eventos">
+              Fotos e experiências em eventos <ArrowRight size={16} />
             </Link>
           </Button>
         </section>
