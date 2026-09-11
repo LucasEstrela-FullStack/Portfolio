@@ -1,22 +1,41 @@
-import { ArrowUpRight, GitBranch, BriefcaseBusiness, Mail } from "lucide-react";
+import { PageSchema } from "@/components/seo/structured-data";
+import {
+  ArrowUpRight,
+  GitBranch,
+  BriefcaseBusiness,
+  Mail,
+  MessageCircle,
+} from "lucide-react";
 import { PageHeading } from "@/components/ui/page-heading";
 import { profile } from "@/content/portfolio";
 import { pageMetadata } from "@/lib/metadata";
+import { servicePath } from "@/lib/routes";
 export const metadata = pageMetadata(
   "Contato",
-  "Entre em contato com Lucas Estrela para projetos, oportunidades e conversas sobre desenvolvimento de software.",
+  "Fale com Lucas Estrela, desenvolvedor Full Stack em Cuiabá, pelo WhatsApp, e-mail ou LinkedIn sobre sites, sistemas, integrações e vagas.",
   "/contato",
 );
 export default function ContactPage() {
   return (
     <>
+      <PageSchema
+        name="Contato com Lucas Estrela"
+        path="/contato"
+        type="ContactPage"
+      />
       <PageHeading
         eyebrow="Contato"
         title="Vamos conversar"
-        description="Tem um projeto em mente, uma oportunidade ou quer trocar uma ideia sobre tecnologia? Me encontre por aqui."
+        description="Tem um site, sistema ou integração para tirar do papel, uma vaga ou quer trocar uma ideia sobre tecnologia? Escolha o canal que preferir."
       />
       <div className="contact-options">
         {[
+          {
+            label: "WhatsApp",
+            value: profile.phone,
+            href: profile.whatsapp,
+            icon: MessageCircle,
+          },
           {
             label: "E-mail",
             value: profile.email,
@@ -52,6 +71,14 @@ export default function ContactPage() {
         ))}
       </div>
       <p className="location-note">{profile.location}</p>
+      <p className="section-intro">
+        Antes de entrar em contato, você pode conhecer minhas{" "}
+        <Link href={servicePath}>
+          soluções de sites, aplicativos e sistemas
+        </Link>
+        .
+      </p>
     </>
   );
 }
+import Link from "next/link";

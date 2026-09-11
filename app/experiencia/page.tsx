@@ -1,18 +1,25 @@
+import { PageSchema } from "@/components/seo/structured-data";
 import { PageHeading } from "@/components/ui/page-heading";
 import { experience } from "@/content/portfolio";
 import { pageMetadata } from "@/lib/metadata";
+import { servicePath } from "@/lib/routes";
 export const metadata = pageMetadata(
-  "Experiência",
-  "Trajetória de Lucas Estrela em desenvolvimento Full Stack, sistemas empresariais e robótica.",
+  "Experiência em desenvolvimento de software",
+  "Experiência de Lucas Estrela como desenvolvedor Full Stack na WCOGEO, analista de sistemas, suporte a TOTVS Protheus e robótica na FIRST.",
   "/experiencia",
 );
 export default function ExperiencePage() {
   return (
     <>
+      <PageSchema
+        name="Experiência profissional de Lucas Estrela"
+        path="/experiencia"
+        type="WebPage"
+      />
       <PageHeading
         eyebrow="Trajetória"
         title="Experiência"
-        description="De sistemas empresariais a aplicações web. O que aprendi construindo com outras pessoas."
+        description="Da robótica e do suporte a ERP ao desenvolvimento Full Stack: onde trabalhei e o que fiz em cada função."
       />
       <div className="timeline">
         {experience.map((job) => (
@@ -24,6 +31,14 @@ export default function ExperiencePage() {
           </article>
         ))}
       </div>
+      <p className="section-intro">
+        Essa experiência orienta meu trabalho com{" "}
+        <Link href={servicePath}>
+          soluções web, mobile e análise de sistemas
+        </Link>
+        .
+      </p>
     </>
   );
 }
+import Link from "next/link";

@@ -1,14 +1,21 @@
+import { PageSchema } from "@/components/seo/structured-data";
 import { PageHeading } from "@/components/ui/page-heading";
 import { toolGroups } from "@/content/portfolio";
 import { pageMetadata } from "@/lib/metadata";
+import { servicePath } from "@/lib/routes";
 export const metadata = pageMetadata(
-  "Tecnologias",
-  "Ferramentas e tecnologias usadas por Lucas Estrela em interfaces, APIs, dados e integrações.",
+  "Tecnologias para desenvolvimento web e mobile",
+  "Tecnologias que Lucas Estrela usa em interfaces web e mobile, APIs, integrações, dados e IA: React, Next.js, Node.js, PostgreSQL, Python e Gemini.",
   "/tecnologias",
 );
 export default function ToolsPage() {
   return (
     <>
+      <PageSchema
+        name="Tecnologias utilizadas por Lucas Estrela"
+        path="/tecnologias"
+        type="WebPage"
+      />
       <PageHeading
         eyebrow="Ferramentas"
         title="Minha stack"
@@ -39,6 +46,12 @@ export default function ToolsPage() {
           aplicação em projetos.
         </p>
       </aside>
+      <p className="section-intro">
+        Veja como aplico essa stack nos meus{" "}
+        <Link href="/projetos">projetos</Link> ou conheça as{" "}
+        <Link href={servicePath}>soluções digitais que desenvolvo</Link>.
+      </p>
     </>
   );
 }
+import Link from "next/link";
