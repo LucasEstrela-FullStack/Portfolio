@@ -1,26 +1,31 @@
 import { Reveal } from "@/components/ui/reveal";
+import Link from "next/link";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { ArrowUpRight, Radio, Sprout, MessagesSquare } from "lucide-react";
 import type { Project } from "@/content/portfolio";
 
-const projectIcons = {
+const projectIcons: Record<string, typeof Radio> = {
   airmetrics: Radio,
   agropulse: Sprout,
   "let-me-ask": MessagesSquare,
 };
 
 export function ProjectCard({ project }: { project: Project }) {
-  const Icon = projectIcons[project.slug];
+  const Icon = projectIcons[project.slug] ?? MessagesSquare;
+  const projectPath = project.caseStudy
+    ? `/projetos/${project.slug}`
+    : project.href;
   return (
     <Reveal interactive>
       <article>
         <Card className="project-card">
-          <a
-            href={project.href}
-            target="_blank"
-            rel="noreferrer"
-            aria-label={`Ver ${project.name} no GitHub`}
+          <Link
+            href={projectPath}
+            {...(!project.caseStudy
+              ? { target: "_blank", rel: "noreferrer" }
+              : {})}
+            aria-label={`Conhecer o projeto ${project.name}`}
             className="project-cover-link"
           >
             <div className={`project-cover ${project.slug}`}>
@@ -35,14 +40,19 @@ export function ProjectCard({ project }: { project: Project }) {
                 <ArrowUpRight size={20} />
               </span>
             </div>
-          </a>
+          </Link>
           <CardContent className="project-details">
             <span className="eyebrow">{project.category}</span>
             <h2>
-              <a href={project.href} target="_blank" rel="noreferrer">
+              <Link
+                href={projectPath}
+                {...(!project.caseStudy
+                  ? { target: "_blank", rel: "noreferrer" }
+                  : {})}
+              >
                 {project.name}
                 <ArrowUpRight size={21} />
-              </a>
+              </Link>
             </h2>
             <p>{project.description}</p>
             <div className="tags">
