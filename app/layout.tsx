@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { StructuredData } from "@/components/seo/structured-data";
 import { siteUrl, indexable } from "@/lib/site";
@@ -118,7 +119,12 @@ export default function RootLayout({
           </main>
           <Footer />
         </div>
-        {process.env.VERCEL_ENV === "production" && <SpeedInsights />}
+        {process.env.VERCEL_ENV === "production" && (
+          <>
+            <Analytics />
+            <SpeedInsights />
+          </>
+        )}
       </body>
     </html>
   );
