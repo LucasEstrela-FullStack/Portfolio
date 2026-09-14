@@ -38,5 +38,11 @@ export function canIndex(env: SiteEnvironment): boolean {
   );
 }
 
-export const siteUrl = resolveSiteUrl(process.env);
-export const indexable = canIndex(process.env);
+const deploymentEnvironment: SiteEnvironment = {
+  ...process.env,
+  NEXT_PUBLIC_SITE_URL:
+    process.env.NEXT_PUBLIC_SITE_URL || "https://lucas-estrela.vercel.app",
+};
+
+export const siteUrl = resolveSiteUrl(deploymentEnvironment);
+export const indexable = canIndex(deploymentEnvironment);
