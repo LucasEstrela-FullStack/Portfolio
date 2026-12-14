@@ -15,9 +15,30 @@ import {
   Camera,
   Ellipsis,
 } from "lucide-react";
-import { navigation, profile } from "@/content/portfolio";
+import { profile } from "@/content/profile";
 import { isNavigationItemActive } from "@/lib/navigation";
 import { switchLocalePath, type Locale } from "@/lib/localization";
+
+// No celular, os itens com inMoreMenu aparecem no menu "Mais".
+const navigation = [
+  { href: "/", label: "Início", icon: "home", inMoreMenu: false },
+  { href: "/projetos", label: "Projetos", icon: "projects", inMoreMenu: false },
+  {
+    href: "/experiencia",
+    label: "Experiência",
+    icon: "experience",
+    inMoreMenu: true,
+  },
+  {
+    href: "/tecnologias",
+    label: "Tecnologias",
+    icon: "tools",
+    inMoreMenu: true,
+  },
+  { href: "/sobre", label: "Sobre", icon: "about", inMoreMenu: false },
+  { href: "/eventos", label: "Eventos", icon: "events", inMoreMenu: true },
+  { href: "/contato", label: "Contato", icon: "contact", inMoreMenu: false },
+] as const;
 
 const icons = {
   home: House,

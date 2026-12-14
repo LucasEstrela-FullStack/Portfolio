@@ -1,4 +1,4 @@
-import { profile } from "./portfolio";
+import { profile } from "./profile";
 
 export type EventPhoto = {
   src: string;

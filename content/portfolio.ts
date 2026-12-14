@@ -1,44 +1,13 @@
+import { profile } from "./profile";
+
+export { profile } from "./profile";
+
 export const serviceCoverage = "Atendo on-line em todo o Brasil e no exterior.";
 
 export const educationInstitutions = {
   current: "UniSenai — Centro Universitário",
   technical: "Fatec Senai Mato Grosso",
 } as const;
-
-export const profile = {
-  name: "Lucas Abreu Estrela",
-  shortName: "Lucas Estrela",
-  role: "Desenvolvedor Full Stack",
-  location: "Cuiabá, MT · Brasil",
-  email: "l1abreuestrela@gmail.com",
-  phone: "+55 65 98135-1565",
-  // Sem mensagem pronta: quem chama escreve o próprio texto.
-  whatsapp: "https://wa.me/5565981351565",
-  github: "https://github.com/LucasEstrela-FullStack",
-  linkedin: "https://www.linkedin.com/in/lucas-abreu-estrela/",
-  lattes: "https://lattes.cnpq.br/1736536373772473",
-};
-
-// inMoreMenu: no celular, o item sai da barra inferior e vai para o menu "Mais".
-export const navigation = [
-  { href: "/", label: "Início", icon: "home", inMoreMenu: false },
-  { href: "/projetos", label: "Projetos", icon: "projects", inMoreMenu: false },
-  {
-    href: "/experiencia",
-    label: "Experiência",
-    icon: "experience",
-    inMoreMenu: true,
-  },
-  {
-    href: "/tecnologias",
-    label: "Tecnologias",
-    icon: "tools",
-    inMoreMenu: true,
-  },
-  { href: "/sobre", label: "Sobre", icon: "about", inMoreMenu: false },
-  { href: "/eventos", label: "Eventos", icon: "events", inMoreMenu: true },
-  { href: "/contato", label: "Contato", icon: "contact", inMoreMenu: false },
-] as const;
 
 export type Project = {
   slug: string;
