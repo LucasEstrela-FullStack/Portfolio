@@ -12,6 +12,7 @@ import { Sidebar } from "@/components/layout/sidebar";
 import { SiteHeader } from "@/components/layout/site-header";
 import { Footer } from "@/components/layout/footer";
 import { educationInstitutions, profile } from "@/content/portfolio";
+import { ThemeBoot } from "@/components/theme/theme-boot";
 import type { Locale } from "@/lib/localization";
 
 export const siteMetadata: Metadata = {
@@ -105,7 +106,11 @@ export function SiteLayout({
     ],
   };
   return (
-    <html lang={locale}>
+    <html lang={locale} suppressHydrationWarning>
+      {/* eslint-disable-next-line @next/next/no-head-element -- Apply the saved theme before the body can paint. */}
+      <head>
+        <ThemeBoot />
+      </head>
       <body>
         <StructuredData data={identity} />
         <a className="skip-link" href="#conteudo">

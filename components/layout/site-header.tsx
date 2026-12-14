@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { MapPin } from "lucide-react";
 import { ProfilePhoto } from "@/components/profile/profile-photo";
+import { ThemeToggle } from "@/components/theme/theme-toggle";
 import { profile } from "@/content/portfolio";
 import { localizedPath, type Locale } from "@/lib/localization";
 import { LanguageToggle } from "./language-toggle";
@@ -32,6 +33,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
             {isEnglish ? "Cuiabá, MT · Brazil" : profile.location}
           </span>
           <LanguageToggle locale={locale} />
+          <ThemeToggle locale={locale} />
         </div>
       </div>
     </header>

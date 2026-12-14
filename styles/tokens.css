@@ -1,4 +1,5 @@
 :root {
+  color-scheme: light dark;
   --background: #09090b;
   --surface: #131315;
   --surface-hover: #222225;
@@ -20,4 +21,45 @@
   --brand-icon-brightness: 1;
   --sidebar-width: 250px;
   --content-width: 760px;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+@supports (color: light-dark(white, black)) {
+  :root {
+    --background: light-dark(#f6f8f5, #09090b);
+    --surface: light-dark(#ffffff, #131315);
+    --surface-hover: light-dark(#e8efe9, #222225);
+    --border: light-dark(#cbd7ce, #262629);
+    --text: light-dark(#202923, #ececee);
+    --muted: light-dark(#53625a, #a1a1aa);
+    --accent: light-dark(#176549, #72e4ac);
+    --warm-highlight: light-dark(#795019, #f0c583);
+    --warm-surface: light-dark(#f8efdf, #251d15);
+    --secondary-text: light-dark(#3f5147, #bcbcc4);
+    --soft-accent: light-dark(#e2f0e7, #14231d);
+    --accent-border: light-dark(#a5c2b1, #294437);
+    --accent-glow: light-dark(#17654924, #72e4ac30);
+    --shell-glow: light-dark(#addec66b, #124c292e);
+    --shell-grid: light-dark(#1631220a, #ffffff03);
+    --footer-stroke: light-dark(#21463231, #ffffff0e);
+    --floating-surface: light-dark(#fffffff5, #18181bf7);
+    --floating-shadow: light-dark(#24443726, #0008);
+  }
+}
+
+:root[data-theme="light"] {
+  --brand-icon-brightness: 0.46;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) {
+    --brand-icon-brightness: 0.46;
+  }
 }
