@@ -2,25 +2,19 @@ import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { StructuredData } from "@/components/seo/structured-data";
 import { siteUrl, indexable } from "@/lib/site";
-import { pageMetadata } from "@/lib/metadata";
 import type { Metadata } from "next";
 import "@fontsource/geist-mono/400.css";
 import "@fontsource/geist-mono/500.css";
 import "@fontsource/geist-mono/600.css";
 import "@fontsource/geist-mono/700.css";
-import "./globals.css";
+import "../../app/globals.css";
 import { Sidebar } from "@/components/layout/sidebar";
+import { SiteHeader } from "@/components/layout/site-header";
 import { Footer } from "@/components/layout/footer";
-import { profile } from "@/content/portfolio";
+import { educationInstitutions, profile } from "@/content/portfolio";
+import type { Locale } from "@/lib/localization";
 
-const description =
-  "Lucas Estrela, desenvolvedor Full Stack em Cuiabá. Engenharia de Software, aplicações web e mobile, APIs, integrações, sistemas e IA.";
-export const metadata: Metadata = {
-  ...pageMetadata("Desenvolvedor Full Stack em Cuiabá", description, "/"),
-  title: {
-    default: "Lucas Estrela | Desenvolvedor Full Stack em Cuiabá",
-    template: "%s | Lucas Estrela",
-  },
+export const siteMetadata: Metadata = {
   ...(siteUrl ? { metadataBase: new URL(siteUrl) } : {}),
   robots: { index: indexable, follow: true },
   verification: {
@@ -31,10 +25,12 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export function SiteLayout({
   children,
+  locale,
 }: {
   children: React.ReactNode;
+  locale: Locale;
 }) {
   const identity = {
     "@context": "https://schema.org",
@@ -53,11 +49,13 @@ export default function RootLayout({
         jobTitle: profile.role,
         affiliation: {
           "@type": "EducationalOrganization",
-          name: "UniSenai — Centro Universitário",
+          name: educationInstitutions.current,
+          alternateName: "UniSenai",
         },
         alumniOf: {
           "@type": "EducationalOrganization",
-          name: "Fatec Senai Mato Grosso",
+          name: educationInstitutions.technical,
+          alternateName: "Fatec Senai MT",
         },
         hasOccupation: [
           { "@type": "Occupation", name: "Programador" },
@@ -87,9 +85,10 @@ export default function RootLayout({
           "APIs REST",
           "Automação de processos",
           "Inteligência artificial aplicada",
+          "Geração aumentada por recuperação (RAG)",
           "SQL",
         ],
-        sameAs: [profile.github, profile.linkedin],
+        sameAs: [profile.github, profile.linkedin, profile.lattes],
       },
       ...(siteUrl
         ? [
@@ -106,18 +105,19 @@ export default function RootLayout({
     ],
   };
   return (
-    <html lang="pt-BR">
+    <html lang={locale}>
       <body>
         <StructuredData data={identity} />
         <a className="skip-link" href="#conteudo">
-          Pular para o conteúdo
+          {locale === "en" ? "Skip to content" : "Pular para o conteúdo"}
         </a>
-        <Sidebar />
         <div className="main-shell">
+          <SiteHeader locale={locale} />
+          <Sidebar locale={locale} />
           <main id="conteudo" tabIndex={-1} className="page-content">
             {children}
           </main>
-          <Footer />
+          <Footer locale={locale} />
         </div>
         {process.env.VERCEL_ENV === "production" && (
           <>

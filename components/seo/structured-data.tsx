@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { profile } from "@/content/portfolio";
 import { siteUrl } from "@/lib/site";
+import { localizedPath, type Locale } from "@/lib/localization";
 
 export function StructuredData({ data }: { data: Record<string, unknown> }) {
   return (
@@ -18,33 +19,39 @@ export function PageSchema({
   path,
   type = "WebPage",
   parents = [],
+  locale = "pt-BR",
 }: {
   name: string;
   path: string;
   type?:
     "WebPage" | "AboutPage" | "ProfilePage" | "ContactPage" | "CollectionPage";
   parents?: { name: string; path: string }[];
+  locale?: Locale;
 }) {
+  const home = localizedPath("home", locale);
+  const hasBreadcrumb = path !== home;
   const breadcrumbItems = [
-    { name: "Início", path: "/" },
+    { name: locale === "en" ? "Home" : "Início", path: home },
     ...parents,
     { name, path },
   ];
-  const navigation =
-    path !== "/" ? (
-      <nav aria-label="Caminho da página" className="breadcrumbs">
-        {breadcrumbItems.map((item, index) => (
-          <span key={item.path}>
-            {index > 0 && <span aria-hidden="true"> / </span>}
-            {index === breadcrumbItems.length - 1 ? (
-              <span aria-current="page">{item.name}</span>
-            ) : (
-              <Link href={item.path}>{item.name}</Link>
-            )}
-          </span>
-        ))}
-      </nav>
-    ) : null;
+  const navigation = hasBreadcrumb ? (
+    <nav
+      aria-label={locale === "en" ? "Breadcrumb" : "Caminho da página"}
+      className="breadcrumbs"
+    >
+      {breadcrumbItems.map((item, index) => (
+        <span key={item.path}>
+          {index > 0 && <span aria-hidden="true"> / </span>}
+          {index === breadcrumbItems.length - 1 ? (
+            <span aria-current="page">{item.name}</span>
+          ) : (
+            <Link href={item.path}>{item.name}</Link>
+          )}
+        </span>
+      ))}
+    </nav>
+  ) : null;
   if (!siteUrl) return navigation;
   const url = new URL(path, siteUrl).href;
   const page = {
@@ -52,7 +59,7 @@ export function PageSchema({
     "@id": url + "#webpage",
     url,
     name,
-    inLanguage: "pt-BR",
+    inLanguage: locale,
     isPartOf: { "@id": siteUrl + "/#website" },
     about: { "@id": siteUrl + "/#person" },
     author: {
@@ -63,7 +70,7 @@ export function PageSchema({
     ...(type === "ProfilePage"
       ? { mainEntity: { "@id": siteUrl + "/#person" } }
       : {}),
-    ...(path !== "/" ? { breadcrumb: { "@id": url + "#breadcrumb" } } : {}),
+    ...(hasBreadcrumb ? { breadcrumb: { "@id": url + "#breadcrumb" } } : {}),
   };
   const breadcrumb = {
     "@type": "BreadcrumbList",
@@ -81,7 +88,7 @@ export function PageSchema({
       <StructuredData
         data={{
           "@context": "https://schema.org",
-          "@graph": [page, ...(path !== "/" ? [breadcrumb] : [])],
+          "@graph": [page, ...(hasBreadcrumb ? [breadcrumb] : [])],
         }}
       />
     </>
@@ -95,6 +102,7 @@ export function PortfolioWorkSchema({
   source,
   technologies,
   contributors = [],
+  locale = "pt-BR",
 }: {
   name: string;
   description: string;
@@ -102,6 +110,7 @@ export function PortfolioWorkSchema({
   source?: string;
   technologies?: string[];
   contributors?: string[];
+  locale?: Locale;
 }) {
   if (!siteUrl) return null;
   const url = new URL(path, siteUrl).href;
@@ -116,7 +125,7 @@ export function PortfolioWorkSchema({
         name,
         description,
         url,
-        inLanguage: "pt-BR",
+        inLanguage: locale,
         author: { "@id": siteUrl + "/#person" },
         ...(source
           ? isSourceCode

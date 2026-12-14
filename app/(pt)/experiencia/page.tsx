@@ -1,6 +1,6 @@
 import { PageSchema } from "@/components/seo/structured-data";
 import { PageHeading } from "@/components/ui/page-heading";
-import { experience } from "@/content/portfolio";
+import { experience, profile } from "@/content/portfolio";
 import { pageMetadata } from "@/lib/metadata";
 import { servicePath } from "@/lib/routes";
 export const metadata = pageMetadata(
@@ -31,6 +31,11 @@ export default function ExperiencePage() {
           </article>
         ))}
       </div>
+      <p className="section-intro">
+        <a className="inline-link" href={profile.lattes}>
+          Consultar trajetória acadêmica e profissional no Lattes
+        </a>
+      </p>
       <p className="section-intro">
         Essa experiência orienta meu trabalho com{" "}
         <Link href={servicePath}>

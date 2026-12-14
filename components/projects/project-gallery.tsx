@@ -1,20 +1,28 @@
 import Image from "next/image";
 import type { ProjectCaseStudy } from "@/content/portfolio";
+import type { Locale } from "@/lib/routes";
 
 export function ProjectGallery({
   screenshots,
   source,
-}: Pick<ProjectCaseStudy, "screenshots" | "source">) {
+  locale = "pt-BR",
+}: Required<Pick<ProjectCaseStudy, "screenshots" | "source">> & {
+  locale?: Locale;
+}) {
+  const isEnglish = locale === "en";
+
   return (
     <section
       className="profile-section"
       aria-labelledby="project-gallery-title"
     >
-      <h2 id="project-gallery-title">Por dentro do projeto</h2>
+      <h2 id="project-gallery-title">
+        {isEnglish ? "Inside the project" : "Por dentro do projeto"}
+      </h2>
       <p className="section-intro">
-        Capturas publicadas no{" "}
+        {isEnglish ? "Screenshots from the " : "Capturas publicadas no "}
         <a href={source} target="_blank" rel="noreferrer">
-          README do projeto
+          {isEnglish ? "project README" : "README do projeto"}
         </a>
         .
       </p>
@@ -25,7 +33,7 @@ export function ProjectGallery({
               href={shot.src}
               target="_blank"
               rel="noreferrer"
-              aria-label={`Abrir captura: ${shot.alt}`}
+              aria-label={`${isEnglish ? "Open screenshot" : "Abrir captura"}: ${shot.alt}`}
             >
               <Image
                 {...shot}

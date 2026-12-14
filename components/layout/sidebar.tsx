@@ -1,6 +1,5 @@
 "use client";
 import Link from "next/link";
-import { ProfilePhoto } from "@/components/profile/profile-photo";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import {
@@ -16,9 +15,9 @@ import {
   Camera,
   Ellipsis,
 } from "lucide-react";
-import { motion, useReducedMotion } from "motion/react";
 import { navigation, profile } from "@/content/portfolio";
 import { isNavigationItemActive } from "@/lib/navigation";
+import { switchLocalePath, type Locale } from "@/lib/localization";
 
 const icons = {
   home: House,
@@ -30,15 +29,30 @@ const icons = {
   events: Camera,
 };
 
-export function Sidebar() {
+const englishLabels = {
+  home: "Home",
+  projects: "Projects",
+  experience: "Experience",
+  tools: "Technologies",
+  about: "About",
+  contact: "Contact",
+  events: "Events",
+};
+
+export function Sidebar({ locale }: { locale: Locale }) {
   const pathname = usePathname();
-  const reduceMotion = useReducedMotion();
+  const isEnglish = locale === "en";
+  const items = navigation.map((item) => ({
+    ...item,
+    href: isEnglish ? switchLocalePath(item.href, "pt-BR", "en") : item.href,
+    label: isEnglish ? englishLabels[item.icon] : item.label,
+  }));
   // Guarda a rota em que o menu foi aberto: ao navegar, ele fecha sozinho.
   const [moreOpenAt, setMoreOpenAt] = useState<string | null>(null);
   const moreOpen = moreOpenAt === pathname;
   const navRef = useRef<HTMLElement>(null);
   const moreButtonRef = useRef<HTMLButtonElement>(null);
-  const moreItems = navigation.filter((item) => item.inMoreMenu);
+  const moreItems = items.filter((item) => item.inMoreMenu);
   const moreActive = moreItems.some((item) =>
     isNavigationItemActive(pathname, item.href),
   );
@@ -63,17 +77,12 @@ export function Sidebar() {
 
   return (
     <aside className="sidebar">
-      <Link href="/" className="identity" aria-label="Lucas Estrela, início">
-        <span className="avatar">
-          <ProfilePhoto size={42} decorative />
-        </span>
-        <span>
-          <strong>{profile.shortName}</strong>
-          <small>{profile.role}</small>
-        </span>
-      </Link>
-      <nav ref={navRef} className="navigation" aria-label="Navegação principal">
-        {navigation.map(({ href, label, icon, inMoreMenu }) => {
+      <nav
+        ref={navRef}
+        className="navigation"
+        aria-label={isEnglish ? "Main navigation" : "Navegação principal"}
+      >
+        {items.map(({ href, label, icon, inMoreMenu }) => {
           const Icon = icons[icon];
           const isActive = isNavigationItemActive(pathname, href);
           return (
@@ -83,13 +92,6 @@ export function Sidebar() {
               aria-current={isActive ? "page" : undefined}
               className={inMoreMenu ? "nav-link in-more-menu" : "nav-link"}
             >
-              {isActive && (
-                <motion.span
-                  className="nav-active"
-                  layoutId="navigation-active"
-                  transition={{ duration: reduceMotion ? 0 : 0.22 }}
-                />
-              )}
               <Icon size={17} aria-hidden="true" />
               <span>{label}</span>
             </Link>
@@ -105,7 +107,7 @@ export function Sidebar() {
           onClick={() => setMoreOpenAt(moreOpen ? null : pathname)}
         >
           <Ellipsis size={17} aria-hidden="true" />
-          <span>Mais</span>
+          <span>{isEnglish ? "More" : "Mais"}</span>
         </button>
         {moreOpen && (
           <div id="more-navigation" className="nav-more-panel">
@@ -130,7 +132,7 @@ export function Sidebar() {
         )}
       </nav>
       <div className="social-links">
-        <p className="eyebrow">Na web</p>
+        <p className="eyebrow">{isEnglish ? "On the web" : "Na web"}</p>
         <a href={profile.github} target="_blank" rel="noreferrer">
           <GitBranch size={16} />
           GitHub
@@ -143,13 +145,11 @@ export function Sidebar() {
         </a>
         <a href={`mailto:${profile.email}`}>
           <Mail size={16} />
-          E-mail
+          {isEnglish ? "Email" : "E-mail"}
           <ArrowUpRight size={13} />
         </a>
       </div>
       <div className="sidebar-note">
-        <span className="status-dot" />
-        {profile.location}
         <small>© {new Date().getFullYear()} Lucas Estrela</small>
       </div>
     </aside>

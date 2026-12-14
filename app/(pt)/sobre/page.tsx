@@ -3,11 +3,11 @@ import { ProfilePhoto } from "@/components/profile/profile-photo";
 import { Certifications } from "@/components/profile/certifications";
 import { PageSchema } from "@/components/seo/structured-data";
 import { PageHeading } from "@/components/ui/page-heading";
-import { profile } from "@/content/portfolio";
+import { educationInstitutions, profile } from "@/content/portfolio";
 import { pageMetadata } from "@/lib/metadata";
 export const metadata = pageMetadata(
-  "Sobre e formação em Engenharia de Software",
-  "Conheça Lucas Abreu Estrela, desenvolvedor Full Stack em Cuiabá. Engenharia de Software, desenvolvimento web e mobile, integrações e IA.",
+  "Sobre, formação e Currículo Lattes",
+  "Conheça Lucas Abreu Estrela, desenvolvedor full stack em Cuiabá. Veja sua formação em Engenharia de Software, seus projetos e o Currículo Lattes.",
   "/sobre",
 );
 export default function AboutPage() {
@@ -16,7 +16,7 @@ export default function AboutPage() {
       <PageSchema name="Sobre Lucas Estrela" path="/sobre" type="ProfilePage" />
       <PageHeading
         eyebrow="Além do código"
-        title="Lucas Estrela"
+        title={profile.name}
         description="Soluções web e mobile, integrações e IA nos processos · Engenharia de Software."
       />
       <div className="about-portrait">
@@ -24,8 +24,9 @@ export default function AboutPage() {
       </div>
       <div className="prose">
         <p>
-          Sou de Cuiabá, Mato Grosso, e hoje atuo como desenvolvedor Full Stack
-          na <Link href="/experiencia">WCOGEO</Link>.
+          Sou programador web e mobile em Cuiabá, Mato Grosso (MT), e curso
+          Engenharia de Software. Trabalho com integrações, automação e
+          inteligência artificial (IA) aplicada.
         </p>
         <p>
           Cheguei ao desenvolvimento pela robótica e pelo suporte a sistemas
@@ -34,15 +35,16 @@ export default function AboutPage() {
           como os dados circulam e o que precisa continuar funcionando depois da
           entrega.
         </p>
-        <h2>Web, mobile, integrações e IA</h2>
+        <h2>O que faço como dev full stack</h2>
         <p>
-          Como desenvolvedor Full Stack, conecto interfaces em React e Next.js a
-          APIs em Node.js e bancos de dados. No mobile, uso React Native e Expo.
-          Nos sistemas empresariais, trabalho com SQL, TOTVS Protheus e
+          No front-end, uso React e Next.js. No back-end, desenvolvo APIs com
+          Node.js e conecto bancos de dados. Para apps mobile, uso React Native
+          e Expo. Nos sistemas empresariais, trabalho com SQL, TOTVS Protheus e
           integrações entre sistemas.
         </p>
         <p>
-          Nos meus projetos, a IA entra em etapas específicas do processo. No{" "}
+          Gosto de trabalhar com IA, treinar modelos e testar soluções para
+          problemas que encontro nos meus projetos. No{" "}
           <Link href="/projetos/neurohook">NeuroHook</Link>, ela analisa
           payloads de webhooks e gera handlers em TypeScript. No{" "}
           <Link href="/projetos/streakfit">StreakFiT</Link>, monta planos de
@@ -59,26 +61,50 @@ export default function AboutPage() {
         <div className="education">
           <span className="eyebrow">2026 — 2030 · Em andamento</span>
           <h3>Engenharia de Software</h3>
-          <p>UniSenai — Centro Universitário · conclusão prevista para 2030.</p>
+          <p>{educationInstitutions.current} · conclusão prevista para 2030.</p>
         </div>
         <div className="education">
           <span className="eyebrow">2022 — 2024 · Concluído</span>
-          <h3>Técnico em Análise e Desenvolvimento de Sistemas</h3>
-          <p>Fatec Senai Mato Grosso.</p>
+          <h3>Técnico em Desenvolvimento de Sistemas</h3>
+          <p>{educationInstitutions.technical}.</p>
         </div>
-        <h2>Robótica e hackathons</h2>
+        <p>
+          <a href={profile.lattes}>Consultar meu currículo Lattes no CNPq</a>
+        </p>
+        <h2>Reconhecimentos em equipe</h2>
+        <ul>
+          <li>
+            <Link href="/eventos#hackathon-sesi-experience">GapWise</Link> · 1º
+            lugar no Hackathon SESI Experience 2026.
+          </li>
+          <li>
+            <Link href="/projetos/airmetrics">AirMetrics</Link> · 2º lugar no
+            NASA Space Apps Challenge Cuiabá 2025.
+          </li>
+          <li>
+            <Link href="/projetos/sulco">Sulco (Data Beat)</Link> · 2º lugar no
+            NASA Space Apps Challenge Cuiabá 2026.
+          </li>
+          <li>
+            <Link href="/eventos#hackalucas">HackaLucas</Link> · 4º lugar no
+            desafio Sicredi do HackStars Batch #4 em 2026.
+          </li>
+          <li>
+            TuiuTech #9604 · Prêmio de Autônomo no Festival SESI de Robótica Off
+            Season 2024.
+          </li>
+        </ul>
+        <h2>Robótica e comunidade</h2>
         <p>
           Na FIRST, fui líder de eletrônica e desenvolvedor nas equipes MTech e
           TuiuTech, programando robôs em Java e integrando sensores.
         </p>
         <p>
-          Nos hackathons, construí protótipos em equipe e com prazo curto.
-          Conquistamos o 2º lugar da NASA Space Apps Cuiabá com o AirMetrics. No
-          HackStars Batch #2, desenvolvemos o BioLOG para a logística de
-          entregas e malotes de uma farmácia de manipulação. No Hacker Hero
-          2026, trabalhei em um protótipo mobile voltado à proteção de crianças
-          e adolescentes no ambiente digital. Também participei do AgroPulse, no
-          CopernicusLAC Panama Hackathon.
+          Em 2026, fui ao{" "}
+          <Link href="/eventos#web-summit-lisboa">Web Summit Lisboa</Link> com a
+          equipe FiveWise, na missão técnica do Sebrae Mato Grosso. Em
+          hackathons, trabalhei com equipes em projetos de logística, observação
+          da Terra e proteção de crianças no ambiente digital.
         </p>
         <p>
           Nesses eventos aprendi a ouvir, dividir responsabilidades, receber

@@ -1,9 +1,15 @@
 import Link from "next/link";
+import { localizedProjectPath, type Locale } from "@/lib/localization";
 import { ArrowUpRight } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
 import type { Project } from "@/content/portfolio";
-export function ProjectGrid({ projects }: { projects: Project[] }) {
+export function ProjectGrid({
+  projects,
+  locale = "pt-BR",
+}: {
+  projects: Project[];
+  locale?: Locale;
+}) {
   return (
     <div className="project-grid">
       {projects.map((project) => (
@@ -13,7 +19,11 @@ export function ProjectGrid({ projects }: { projects: Project[] }) {
               <p className="eyebrow">{project.category}</p>
               <h3>
                 {project.caseStudy ? (
-                  <Link href={`/projetos/${project.slug}`}>{project.name}</Link>
+                  <Link href={localizedProjectPath(project.slug, locale)}>
+                    {project.name}
+                  </Link>
+                ) : project.href.startsWith("/") ? (
+                  <Link href={project.href}>{project.name}</Link>
                 ) : (
                   <a href={project.href} target="_blank" rel="noreferrer">
                     {project.name}
@@ -22,22 +32,13 @@ export function ProjectGrid({ projects }: { projects: Project[] }) {
                 )}
               </h3>
               <p>{project.description}</p>
-              {project.caseStudy && (
-                <Link
-                  className="project-detail-link"
-                  href={`/projetos/${project.slug}`}
-                >
-                  Conhecer o projeto{" "}
-                  <span className="sr-only">{project.name}</span> →
-                </Link>
+              {project.technologies.length > 0 && (
+                <div className="tags">
+                  {project.technologies.map((technology) => (
+                    <span key={technology}>{technology}</span>
+                  ))}
+                </div>
               )}
-              <div className="tags">
-                {project.technologies.map((technology) => (
-                  <Badge key={technology} variant="outline">
-                    {technology}
-                  </Badge>
-                ))}
-              </div>
             </CardContent>
           </Card>
         </article>

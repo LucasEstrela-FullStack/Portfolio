@@ -1,7 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const ogSize = { width: 1200, height: 630 };
-export const ogContentType = "image/png";
+const ogSize = { width: 1200, height: 630 };
 
 type OgContent = {
   eyebrow: string;

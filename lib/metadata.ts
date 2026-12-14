@@ -1,29 +1,55 @@
 import type { Metadata } from "next";
 import { siteUrl } from "@/lib/site";
+import { switchLocalePath, type Locale } from "@/lib/localization";
+
+export function languageUrls(path: string, locale: Locale, origin: string) {
+  const portuguese =
+    locale === "pt-BR" ? path : switchLocalePath(path, "en", "pt-BR");
+  const english =
+    locale === "en" ? path : switchLocalePath(path, "pt-BR", "en");
+  const defaultUrl = new URL(portuguese, origin).href;
+  return {
+    "pt-BR": defaultUrl,
+    en: new URL(english, origin).href,
+    "x-default": defaultUrl,
+  };
+}
 
 export function pageMetadata(
   title: string,
   description: string,
   path: string,
   // Páginas com opengraph-image próprio passam o caminho e o texto alternativo.
-  socialImage = {
-    url: "/opengraph-image",
-    alt: "Lucas Estrela — Desenvolvedor Full Stack em Cuiabá",
-  },
+  socialImage?: { url: string; alt: string },
+  locale: Locale = "pt-BR",
 ): Metadata {
   const fullTitle = title + " | Lucas Estrela";
-  const image = { ...socialImage, width: 1200, height: 630 };
+  const fallbackImage =
+    locale === "en"
+      ? {
+          url: "/en/opengraph-image",
+          alt: "Lucas Estrela, full-stack developer in Cuiabá",
+        }
+      : {
+          url: "/opengraph-image",
+          alt: "Lucas Estrela — Desenvolvedor Full Stack em Cuiabá",
+        };
+  const image = { ...(socialImage ?? fallbackImage), width: 1200, height: 630 };
   return {
     title,
     description,
     ...(siteUrl
-      ? { alternates: { canonical: new URL(path, siteUrl).href } }
+      ? {
+          alternates: {
+            canonical: new URL(path, siteUrl).href,
+          },
+        }
       : {}),
     openGraph: {
       title: fullTitle,
       description,
       type: "website",
-      locale: "pt_BR",
+      locale: locale === "en" ? "en_US" : "pt_BR",
       siteName: "Lucas Estrela",
       ...(siteUrl ? { url: new URL(path, siteUrl).href, images: [image] } : {}),
     },

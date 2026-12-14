@@ -1,5 +1,9 @@
 import { Award, ArrowUpRight } from "lucide-react";
 import { certifications, type Certification } from "@/content/certifications";
+import { englishCertifications } from "@/content/portfolio-en";
+import type { Locale } from "@/lib/localization";
+
+const featuredCount = 8;
 function CertificationItem({ certificate }: { certificate: Certification }) {
   return (
     <li className="certificate">
@@ -19,30 +23,40 @@ function CertificationItem({ certificate }: { certificate: Certification }) {
     </li>
   );
 }
-export function Certifications() {
+export function Certifications({ locale = "pt-BR" }: { locale?: Locale }) {
+  const english = locale === "en";
+  const items = english ? englishCertifications : certifications;
+  const remaining = items.length - featuredCount;
   return (
     <section
       id="certificacoes"
       className="profile-section"
       aria-labelledby="certifications-title"
     >
-      <p className="eyebrow">Formação complementar</p>
-      <h2 id="certifications-title">Certificações e cursos</h2>
+      <p className="eyebrow">
+        {english ? "Continuing education" : "Formação complementar"}
+      </p>
+      <h2 id="certifications-title">
+        {english ? "Certifications and courses" : "Certificações e cursos"}
+      </h2>
       <p className="section-intro">
-        Destaques em desenvolvimento Full Stack, mobile e IA, seguidos de
-        arquitetura, liderança e fundamentos.
+        {english
+          ? "Courses in full-stack and mobile development, AI, architecture, and technical leadership."
+          : "Destaques em desenvolvimento Full Stack, mobile e IA, seguidos de arquitetura, liderança e fundamentos."}
       </p>
       <ul className="certificate-list">
-        {certifications.slice(0, 8).map((certificate) => (
+        {items.slice(0, featuredCount).map((certificate) => (
           <CertificationItem key={certificate.name} certificate={certificate} />
         ))}
       </ul>
       <details className="certificate-more">
         <summary>
-          Ver mais {certifications.length - 8} cursos e certificados
+          {english
+            ? `Show ${remaining} more courses and certificates`
+            : `Ver mais ${remaining} cursos e certificados`}
         </summary>
         <ul className="certificate-list">
-          {certifications.slice(8).map((certificate) => (
+          {items.slice(featuredCount).map((certificate) => (
             <CertificationItem
               key={certificate.name}
               certificate={certificate}

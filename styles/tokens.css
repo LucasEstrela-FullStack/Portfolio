@@ -6,6 +6,18 @@
   --text: #ececee;
   --muted: #a1a1aa;
   --accent: #72e4ac;
+  --warm-highlight: #f0c583;
+  --warm-surface: #251d15;
+  --secondary-text: #bcbcc4;
+  --soft-accent: #14231d;
+  --accent-border: #294437;
+  --accent-glow: #72e4ac30;
+  --shell-glow: #124c292e;
+  --shell-grid: #ffffff03;
+  --footer-stroke: #ffffff0e;
+  --floating-surface: #18181bf7;
+  --floating-shadow: #0008;
+  --brand-icon-brightness: 1;
   --sidebar-width: 250px;
   --content-width: 760px;
 }

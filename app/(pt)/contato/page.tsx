@@ -7,12 +7,12 @@ import {
   MessageCircle,
 } from "lucide-react";
 import { PageHeading } from "@/components/ui/page-heading";
-import { profile } from "@/content/portfolio";
+import { profile, serviceCoverage } from "@/content/portfolio";
 import { pageMetadata } from "@/lib/metadata";
 import { servicePath } from "@/lib/routes";
 export const metadata = pageMetadata(
   "Contato",
-  "Fale com Lucas Estrela, desenvolvedor Full Stack em Cuiabá, pelo WhatsApp, e-mail ou LinkedIn sobre sites, sistemas, integrações e vagas.",
+  `Fale com Lucas Estrela pelo WhatsApp, e-mail ou LinkedIn. ${serviceCoverage}`,
   "/contato",
 );
 export default function ContactPage() {
@@ -26,7 +26,7 @@ export default function ContactPage() {
       <PageHeading
         eyebrow="Contato"
         title="Vamos conversar"
-        description="Tem um site, sistema ou integração para tirar do papel, uma vaga ou quer trocar uma ideia sobre tecnologia? Escolha o canal que preferir."
+        description="Quer tirar um projeto do papel, conversar sobre uma vaga ou trocar uma ideia sobre tecnologia? Escolha o canal que preferir."
       />
       <div className="contact-options">
         {[

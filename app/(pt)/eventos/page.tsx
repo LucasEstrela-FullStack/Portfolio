@@ -6,7 +6,7 @@ import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata(
   "Eventos e hackathons",
-  "Fotos e experiências de Lucas Estrela no HackStars, Sebrae Hacking, Hacker Hero e NASA Space Apps. Projetos em equipe e aprendizado além do código.",
+  "Eventos e projetos de Lucas Estrela, do Hackathon SESI Experience e NASA Space Apps à missão técnica no Web Summit Lisboa.",
   "/eventos",
 );
 export default function EventsPage() {

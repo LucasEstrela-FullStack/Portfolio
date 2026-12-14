@@ -57,10 +57,110 @@ export type ProjectCaseStudy = {
   implementation: string;
   source: string;
   frontend?: string;
-  screenshots: { src: string; width: number; height: number; alt: string }[];
+  contribution?: string;
+  related?: { label: string; href: string };
+  example?: { title: string; description: string };
+  status?: string;
+  screenshots?: { src: string; width: number; height: number; alt: string }[];
 };
 
-export const projects: Project[] = [
+export const featuredProjects: Project[] = [
+  {
+    slug: "adia",
+    name: "ADIA Framework",
+    category: "Pesquisa · Tutoria com IA",
+    description:
+      "Protótipo de pesquisa que ajusta o nível de ajuda de um tutor de álgebra a partir do desempenho do estudante em atividades feitas com e sem apoio.",
+    technologies: ["Python", "FastAPI", "React", "Ollama"],
+    href: `${profile.github}/ADIA-Framework-IA`,
+    caseStudy: {
+      seoTitle: "ADIA Framework: tutoria adaptativa com IA",
+      context:
+        "O ADIA Framework compara o desempenho do estudante na prática com dicas e em desafios feitos sem o tutor.",
+      implementation:
+        "O CognitiveLoop compara os acertos com e sem ajuda e considera a confiança declarada pelo estudante. Uma regra determinística define o teto de ajuda no ciclo seguinte. As dicas vão de perguntas sobre o raciocínio até exemplos análogos resolvidos, sem revelar a resposta do exercício avaliado.",
+      contribution:
+        "Criei o ADIA Framework para testar como um tutor de álgebra pode ajustar a ajuda ao desempenho de cada estudante.",
+      example: {
+        title: "Exemplo ilustrativo do CognitiveLoop",
+        description:
+          "Imagine um estudante com 90% de acertos com ajuda, 80% sem ajuda e confiança média de 80%. A diferença é de 10 pontos percentuais e a confiança coincide com o desempenho independente. Nesse cenário, a regra reduz o teto de ajuda em um nível, respeitando o nível mínimo.",
+      },
+      status:
+        "O protótipo foi verificado com testes automatizados e alunos simulados. O piloto com estudantes está em preparação, sem coleta realizada até o estágio descrito no portal.",
+      source: `${profile.github}/ADIA-Framework-IA#readme`,
+      related: {
+        label: "Ver o portal da pesquisa",
+        href: `${profile.github}/ADIA-Framework`,
+      },
+    },
+  },
+  {
+    slug: "rag-orchestration",
+    name: "RAG Orchestration",
+    category: "Engenharia de IA · RAG local",
+    description:
+      "Pipeline local que responde perguntas sobre PDFs, cita arquivo e página e permite repetir individualmente etapas que falham.",
+    technologies: ["Python", "Ollama", "Qdrant", "Inngest"],
+    href: `${profile.github}/rag-orchestration`,
+    caseStudy: {
+      seoTitle: "RAG Orchestration: consulta a PDFs com citações",
+      context:
+        "Usei geração aumentada por recuperação (RAG, do inglês retrieval-augmented generation) para consultar arquivos PDF localmente e conferir a origem de cada resposta.",
+      implementation:
+        "A ingestão divide o PDF por página e grava os vetores no Qdrant. Na consulta, a busca seleciona trechos relevantes e o Ollama gera a resposta com as fontes. O Inngest registra cada etapa e pode repetir apenas a etapa que falhou.",
+      example: {
+        title: "Do PDF à resposta",
+        description:
+          "Ao perguntar sobre um manual, a resposta aponta para o arquivo e as páginas usadas. Quando a busca não encontra trechos acima do limiar de relevância, a consulta retorna sem gerar uma resposta baseada em trechos insuficientes.",
+      },
+      source: `${profile.github}/rag-orchestration#readme`,
+    },
+  },
+];
+
+export const eventProjects: Project[] = [
+  {
+    slug: "gapwise",
+    name: "GapWise",
+    category: "Hackathon SESI Experience · 1º lugar em equipe",
+    description:
+      "Contribuí com a API de integração do protótipo da FiveWise para analisar afastamentos no trabalho. A equipe ficou em 1º lugar no Hackathon SESI Experience 2026.",
+    technologies: [],
+    href: "/eventos#hackathon-sesi-experience",
+  },
+  {
+    slug: "sulco",
+    name: "Sulco (Data Beat)",
+    category: "NASA Space Apps Challenge · 2026 · 2º lugar em Cuiabá",
+    description:
+      "Projeto da equipe Data Beat que transforma anomalias de temperatura da NASA em áudio.",
+    technologies: ["Next.js", "React", "TypeScript", "Web Audio API"],
+    href: "https://github.com/KauaMarques-js/sulco",
+    caseStudy: {
+      seoTitle: "Sulco: dados climáticos em áudio no NASA Space Apps",
+      context:
+        "A equipe Data Beat desenvolveu o Sulco para o desafio The Earth Information Jukebox do NASA Space Apps Challenge 2026.",
+      implementation:
+        "A aplicação lê as anomalias de temperatura do NASA GISTEMP v4 e as transforma em áudio com a Web Audio API. O repositório mantém uma cópia dos dados para que a reprodução funcione quando a fonte externa estiver indisponível.",
+      status:
+        "Segundo lugar na classificação local de Cuiabá, conforme o relato público da participação.",
+      source: "https://github.com/KauaMarques-js/sulco#readme",
+      related: {
+        label: "Ver a página oficial da equipe Data Beat",
+        href: "https://www.spaceappschallenge.org/2026/find-a-team/data-beat/",
+      },
+    },
+  },
+  {
+    slug: "hackalucas-sicredi",
+    name: "Acompanhamento de pendências contábeis",
+    category: "HackaLucas · Desafio Sicredi",
+    description:
+      "Protótipo que ficou em quarto lugar no HackStars Batch #4, voltado ao acompanhamento de pendências contábeis.",
+    technologies: [],
+    href: "/eventos#hackalucas",
+  },
   {
     slug: "airmetrics",
     name: "AirMetrics",
@@ -69,6 +169,19 @@ export const projects: Project[] = [
       "Qualidade do ar, mapas e comunidade em um aplicativo mobile. Protótipo com indicadores simulados, 2º lugar da NASA Space Apps Cuiabá.",
     technologies: ["React Native", "Expo", "TypeScript"],
     href: `${profile.github}/AirMetrics`,
+    caseStudy: {
+      seoTitle: "AirMetrics: qualidade do ar no NASA Space Apps",
+      context:
+        "A equipe criou o AirMetrics no NASA Space Apps Challenge Cuiabá 2025 para explorar como apresentar informações sobre qualidade do ar em um aplicativo mobile.",
+      implementation:
+        "O protótipo reúne mapas e um espaço para a comunidade. Os indicadores de qualidade do ar são simulados para demonstrar a experiência do aplicativo.",
+      status: "Segundo lugar no NASA Space Apps Challenge Cuiabá 2025.",
+      source: `${profile.github}/AirMetrics`,
+      related: {
+        label: "Ver o relato e as fotos do evento",
+        href: "/eventos#nasa-space-apps",
+      },
+    },
   },
   {
     slug: "agropulse",
@@ -78,6 +191,74 @@ export const projects: Project[] = [
       "Dados de satélite e inteligência artificial para apoiar decisões no campo. Projeto em equipe desenvolvido no CopernicusLAC Panama Hackathon.",
     technologies: ["Next.js", "Mapbox", "TypeScript"],
     href: `${profile.github}/AgroPulse`,
+    caseStudy: {
+      seoTitle: "AgroPulse: dados de satélite no CopernicusLAC Hackathon",
+      context:
+        "Uma equipe brasileira propôs usar dados de observação da Terra para apoiar decisões de grandes produtores no CopernicusLAC Panama Hackathon 2026.",
+      implementation:
+        "A proposta combina dados de missões Sentinel com mapas temáticos. Entre os cenários descritos estão a identificação de áreas com menor vigor da vegetação e a priorização de pontos que precisam de inspeção em campo.",
+      contribution:
+        "Inscrevi a equipe no hackathon e participei do desenvolvimento do projeto.",
+      status:
+        "Projeto de equipe desenvolvido para o hackathon. Os benefícios agrícolas descritos fazem parte da proposta.",
+      source: `${profile.github}/AgroPulse#readme`,
+    },
+  },
+  {
+    slug: "biolog",
+    name: "BioLOG",
+    category: "HackStars Batch #2 · 2026",
+    description:
+      "Protótipo de equipe para organizar a logística de entregas e malotes de uma farmácia de manipulação.",
+    technologies: [],
+    href: "/eventos#hackstars",
+  },
+  {
+    slug: "hacker-hero-mobile",
+    name: "Vaultix Security",
+    category: "Hacker Hero · 2026",
+    description:
+      "Protótipo mobile construído em equipe, com foco em prevenção, educação e privacidade.",
+    technologies: ["React Native", "Expo", "TypeScript"],
+    href: `${profile.github}/Vaultix-Security`,
+  },
+  {
+    slug: "frc",
+    name: "FIRST Robotics",
+    category: "Robótica · Java",
+    description:
+      "Programação para FIRST Robotics Competition, explorando navegação autônoma, trajetórias e controle com WPILib, PathPlanner e sensores.",
+    technologies: ["Java", "WPILib", "PathPlanner"],
+    href: `${profile.github}/FRC`,
+  },
+];
+
+export const additionalProjects: Project[] = [
+  {
+    slug: "microservices",
+    name: "Node.js Microservices",
+    category: "Back-end · Arquitetura",
+    description:
+      "Projeto de pedidos e faturas com mensageria RabbitMQ, gateway Kong e rastreamento com OpenTelemetry e Jaeger. Inclui infraestrutura em Pulumi para AWS.",
+    technologies: ["Fastify", "RabbitMQ", "OpenTelemetry", "Pulumi"],
+    href: `${profile.github}/node-microservices-platform`,
+    caseStudy: {
+      seoTitle: "Node.js Microservices: pedidos, faturas e rastreamento",
+      context:
+        "O projeto explora como dividir pedidos e faturamento em serviços que podem evoluir de forma independente.",
+      implementation:
+        "Ao criar um pedido, o serviço publica um evento no RabbitMQ. O serviço de faturamento consome a mensagem e persiste a fatura. O Kong roteia as APIs e o OpenTelemetry com Jaeger permite acompanhar uma operação entre os serviços.",
+      source: `${profile.github}/node-microservices-platform#readme`,
+    },
+  },
+  {
+    slug: "askdocs",
+    name: "AskDocs",
+    category: "Python · Ferramenta de terminal",
+    description:
+      "Consulta local a PDFs pelo terminal, com respostas que citam arquivo e página. A indexação recalcula apenas os trechos alterados.",
+    technologies: ["Python", "Ollama", "ChromaDB", "LangChain"],
+    href: `${profile.github}/Askdocs`,
   },
   {
     slug: "let-me-ask",
@@ -88,9 +269,6 @@ export const projects: Project[] = [
     technologies: ["React", "Fastify", "PostgreSQL"],
     href: `${profile.github}/Let-Me-Ask-BackEnd`,
   },
-];
-
-export const additionalProjects: Project[] = [
   {
     slug: "neurohook",
     name: "NeuroHook",
@@ -155,7 +333,7 @@ export const additionalProjects: Project[] = [
     category: "Python · Automação",
     description:
       "Agregador de notícias com coleta de conteúdo, classificação e resumos por modelos de linguagem. Explora persistência em PostgreSQL e automação de entregas por e-mail.",
-    technologies: ["Python", "Flask", "PostgreSQL", "LLMs"],
+    technologies: ["Python", "OpenAI", "PostgreSQL", "Docker"],
     href: "https://github.com/LucasEstrela-FullStack/NewsFlow-AI",
   },
   {
@@ -217,32 +395,18 @@ export const additionalProjects: Project[] = [
       ],
     },
   },
-  {
-    slug: "microservices",
-    name: "Node.js Microservices",
-    category: "Back-end · Arquitetura",
-    description:
-      "Projeto de pedidos e faturas com mensageria RabbitMQ, gateway Kong e rastreamento com OpenTelemetry e Jaeger. Inclui infraestrutura em Pulumi para AWS.",
-    technologies: ["Fastify", "RabbitMQ", "OpenTelemetry", "Pulumi"],
-    href: "https://github.com/LucasEstrela-FullStack/node-microservices-platform",
-  },
-  {
-    slug: "frc",
-    name: "FIRST Robotics",
-    category: "Robótica · Java",
-    description:
-      "Programação para FIRST Robotics Competition, explorando navegação autônoma, trajetórias e controle com WPILib, PathPlanner e sensores.",
-    technologies: ["Java", "WPILib", "PathPlanner"],
-    href: "https://github.com/LucasEstrela-FullStack/FRC",
-  },
 ];
 
 export type ProjectWithCaseStudy = Project & {
   caseStudy: ProjectCaseStudy;
 };
 
-export const projectCaseStudies = additionalProjects.filter(
-  (project): project is ProjectWithCaseStudy => Boolean(project.caseStudy),
+export const projectCaseStudies = [
+  ...featuredProjects,
+  ...eventProjects,
+  ...additionalProjects,
+].filter((project): project is ProjectWithCaseStudy =>
+  Boolean(project.caseStudy),
 );
 
 export function getProjectCaseStudy(slug: string) {

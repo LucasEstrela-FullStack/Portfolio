@@ -62,7 +62,7 @@ svg {
   height: 6px;
   background: var(--accent);
   border-radius: 50%;
-  box-shadow: 0 0 12px #72e4ac40;
+  box-shadow: 0 0 12px var(--accent-glow);
   flex-shrink: 0;
 }
 .inline-link {

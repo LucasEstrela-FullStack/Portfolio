@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { TechnologyIcon } from "@/components/profile/technology-icon";
 import { PageSchema } from "@/components/seo/structured-data";
 import { PageHeading } from "@/components/ui/page-heading";
 import { toolGroups } from "@/content/portfolio";
@@ -26,13 +28,13 @@ export default function ToolsPage() {
           <section key={group.title}>
             <h2>{group.title}</h2>
             <p>{group.description}</p>
-            <ul>
+            <ul className="tool-list" role="list">
               {group.tools.map((tool) => (
                 <li key={tool}>
                   <span className="tool-mark" aria-hidden="true">
-                    {tool.slice(0, 2)}
+                    <TechnologyIcon name={tool} />
                   </span>
-                  {tool}
+                  <span className="tool-name">{tool}</span>
                 </li>
               ))}
             </ul>
@@ -54,4 +56,3 @@ export default function ToolsPage() {
     </>
   );
 }
-import Link from "next/link";
