@@ -42,6 +42,7 @@ export function pageMetadata(
       ? {
           alternates: {
             canonical: new URL(path, siteUrl).href,
+            languages: languageUrls(path, locale, siteUrl),
           },
         }
       : {}),
@@ -50,6 +51,7 @@ export function pageMetadata(
       description,
       type: "website",
       locale: locale === "en" ? "en_US" : "pt_BR",
+      alternateLocale: locale === "en" ? "pt_BR" : "en_US",
       siteName: "Lucas Estrela",
       ...(siteUrl ? { url: new URL(path, siteUrl).href, images: [image] } : {}),
     },

@@ -53,19 +53,3 @@ export function getIndexableRoutes(
     ...projects.map(({ slug }) => localizedProjectPath(slug, locale)),
   ];
 }
-
-export const indexableRoutes = [
-  "/",
-  "/sobre",
-  "/eventos",
-  "/contato",
-  "/projetos",
-  "/experiencia",
-  "/tecnologias",
-  servicePath,
-  "/projetos/casarmt",
-  "/projetos/neurohook",
-  "/projetos/streakfit",
-  "/projetos/aparatus",
-  "/projetos/devroast",
-] as const;
