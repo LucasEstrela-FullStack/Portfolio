@@ -9,8 +9,8 @@ import { servicePath } from "@/lib/routes";
 import { profile, serviceCoverage } from "@/content/portfolio";
 import { casarmt } from "@/content/casarmt";
 
-const title = "Desenvolvimento de sites, aplicativos e sistemas";
-const description = `Sites, apps, sistemas e automações sob medida. ${serviceCoverage}`;
+const title = "Criação de sites, aplicativos e sistemas sob medida";
+const description = `Desenvolvo sites para empresas, aplicativos e sistemas web. Também faço integrações de APIs e automação de processos. ${serviceCoverage}`;
 
 export const metadata = pageMetadata(title, description, servicePath, {
   url: `${servicePath}/opengraph-image`,
@@ -79,32 +79,34 @@ export default function ServicesPage() {
           </p>
         </section>
         <section>
-          <h2>Como posso ajudar</h2>
+          <h2>Serviços de desenvolvimento de software</h2>
           <ul>
             <li>
-              <strong>Sites institucionais e landing pages:</strong> apresente
-              seu negócio e transforme visitas em contatos.
+              <strong>Sites para empresas e landing pages:</strong> apresente
+              seus serviços e receba contatos pelo WhatsApp ou por formulário.
             </li>
             <li>
-              <strong>Aplicações web:</strong> painéis administrativos,
-              dashboards, cadastros e fluxos para a sua operação.
+              <strong>Sistemas web sob medida:</strong> organize o cadastro de
+              clientes, acompanhe indicadores em um painel e concentre dados que
+              hoje ficam espalhados em planilhas.
             </li>
             <li>
               <strong>Aplicativos mobile:</strong> experiências para Android e
               iOS conectadas às necessidades do seu negócio.
             </li>
             <li>
-              <strong>Integrações e automações:</strong> conecte APIs, bancos de
-              dados e tarefas repetitivas.
+              <strong>Integração de APIs e automação de processos:</strong>{" "}
+              conecte seus sistemas e reduza tarefas repetitivas, como digitar
+              os mesmos dados em duas ferramentas.
             </li>
             <li>
               <strong>Soluções com IA:</strong> aplique inteligência artificial
               em análises, conteúdo e fluxos do seu negócio.
             </li>
             <li>
-              <strong>Manutenção e melhorias em sites:</strong> ajuste
-              desempenho, experiência, acessibilidade e SEO técnico do seu site
-              atual.
+              <strong>Manutenção e melhorias em sites:</strong> melhore a
+              velocidade de carregamento e a navegação no celular. Também reviso
+              a acessibilidade e o SEO técnico do site.
             </li>
           </ul>
           <p>
@@ -142,7 +144,7 @@ export default function ServicesPage() {
               </dd>
             </div>
             <div>
-              <dt>Dá pra trocar minhas planilhas por um sistema?</dt>
+              <dt>Como transformar uma planilha em um sistema web?</dt>
               <dd>
                 Podemos começar pela planilha que mais dá retrabalho, como a de
                 cadastros, agendamentos ou inscrições. No{" "}
@@ -151,7 +153,7 @@ export default function ServicesPage() {
               </dd>
             </div>
             <div>
-              <dt>Dá pra integrar meu site com o sistema que já uso?</dt>
+              <dt>Dá para integrar meu site ao sistema que já uso?</dt>
               <dd>
                 Depende dos recursos disponíveis no sistema. Uma integração por
                 API, por exemplo, pode evitar que sua equipe cadastre a mesma
@@ -177,11 +179,20 @@ export default function ServicesPage() {
               </dd>
             </div>
             <div>
-              <dt>Quanto custa desenvolver um site ou aplicativo?</dt>
+              <dt>Já tenho um site ou sistema. Você pode dar continuidade?</dt>
               <dd>
-                A estimativa depende do que a primeira versão precisa fazer.
-                Para pedir um orçamento, me conte o objetivo do projeto, o que
-                você já tem e se existe uma data importante.
+                Posso ajudar com a manutenção de um site ou sistema existente,
+                corrigir problemas e desenvolver novas funções. Antes de estimar
+                o trabalho, avalio como o código está organizado, onde o projeto
+                está hospedado e quais mudanças você precisa.
+              </dd>
+            </div>
+            <div>
+              <dt>Quanto custa criar um site para minha empresa?</dt>
+              <dd>
+                O orçamento depende do número de páginas, do conteúdo que você
+                já tem e de funções como formulários ou integrações. Me conte o
+                objetivo do site e o que precisa estar pronto no lançamento.
               </dd>
             </div>
           </dl>
@@ -191,8 +202,8 @@ export default function ServicesPage() {
           <p>
             Se você quer contratar um dev para criar, melhorar ou automatizar
             algo, me conte qual problema precisa resolver. Se já tem um site ou
-            sistema, mande o link. Informe sua cidade ou país e se existe uma
-            data importante para o projeto.
+            sistema, mande o link. Se tem uma data em mente, inclua no{" "}
+            <Link href="/contato">pedido de orçamento</Link>.
           </p>
         </section>
         <section>
