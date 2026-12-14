@@ -27,7 +27,9 @@ export const events: PortfolioEvent[] = [
     year: "2026",
     category: "Hackathon · GapWise · 1º lugar em equipe",
     description:
-      "Minha equipe, a FiveWise, conquistou o primeiro lugar com o GapWise. Contribuí com a API de integração do protótipo, que organizava dados de afastamento para visualizar indicadores por setor, cargo e causa.",
+      "A FiveWise conquistou o primeiro lugar com o GapWise, um protótipo para analisar afastamentos no trabalho por setor, cargo e causa.",
+    takeaway:
+      "Minha contribuição foi na API de integração usada pelo protótipo para organizar os dados de afastamento.",
     source:
       "https://sesimt.ind.br/noticias/6737/time-vencedor-do-hackathon-sesi-experience-garante-vaga-em-missao-tecnica-internacional-para-lisboa",
     sourceLabel: "Ver resultado e depoimento no SESI MT",

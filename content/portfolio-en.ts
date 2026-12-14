@@ -141,7 +141,9 @@ const eventCopy: Record<
   "hackathon-sesi-experience": {
     category: "Hackathon · GapWise · Team first place",
     description:
-      "My team, FiveWise, took first place with GapWise. I worked on the integration API for the prototype, which organized absence data to show patterns by department, role, and cause.",
+      "FiveWise took first place with GapWise, a prototype for analyzing workplace absences by department, role, and cause.",
+    takeaway:
+      "I worked on the integration API the prototype used to organize absence data.",
     sourceLabel: "Read the result and interview at SESI MT",
   },
   "web-summit-lisboa": {
