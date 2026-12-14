@@ -28,7 +28,11 @@ export type ProjectCaseStudy = {
   frontend?: string;
   contribution?: string;
   related?: { label: string; href: string };
-  example?: { title: string; description: string };
+  example?: {
+    title: string;
+    description: string;
+    measurements?: readonly { label: string; value: string }[];
+  };
   status?: string;
   screenshots?: { src: string; width: number; height: number; alt: string }[];
 };
@@ -52,8 +56,13 @@ export const featuredProjects: Project[] = [
         "Criei o ADIA Framework para testar como um tutor de álgebra pode ajustar a ajuda ao desempenho de cada estudante.",
       example: {
         title: "Exemplo ilustrativo do CognitiveLoop",
+        measurements: [
+          { label: "Acertos com ajuda", value: "90%" },
+          { label: "Acertos sem ajuda", value: "80%" },
+          { label: "Confiança média", value: "80%" },
+        ],
         description:
-          "Imagine um estudante com 90% de acertos com ajuda, 80% sem ajuda e confiança média de 80%. A diferença é de 10 pontos percentuais e a confiança coincide com o desempenho independente. Nesse cenário, a regra reduz o teto de ajuda em um nível, respeitando o nível mínimo.",
+          "Com uma diferença de 10 pontos percentuais e a confiança alinhada aos acertos sem ajuda, a regra reduz em um nível a ajuda máxima no próximo ciclo, até o mínimo permitido.",
       },
       status:
         "O protótipo foi verificado com testes automatizados e alunos simulados. O piloto com estudantes está em preparação, sem coleta realizada até o estágio descrito no portal.",

@@ -29,9 +29,14 @@ const translations: Record<string, CaseTranslation> = {
     contribution:
       "I created ADIA Framework to test how an algebra tutor can adapt its help to each student’s performance.",
     example: {
-      title: "An example of the CognitiveLoop",
+      title: "Hypothetical CognitiveLoop example",
+      measurements: [
+        { label: "Correct with help", value: "90%" },
+        { label: "Correct without help", value: "80%" },
+        { label: "Average confidence", value: "80%" },
+      ],
       description:
-        "Suppose a student gets 90% right with help and 80% right on their own, with an average confidence of 80%. The gap is 10 percentage points, and confidence matches independent performance. The rule lowers the help limit by one level, subject to the minimum.",
+        "With a gap of 10 percentage points and confidence matching the score without help, the rule lowers the maximum help for the next cycle by one level, down to the allowed minimum.",
     },
     status:
       "The prototype underwent automated tests and simulations. The research portal describes the student pilot as in preparation, with data collection yet to begin at that stage.",

@@ -99,6 +99,16 @@ export function ProjectCaseDetail({
         {caseStudy.example && (
           <>
             <h2>{caseStudy.example.title}</h2>
+            {caseStudy.example.measurements && (
+              <dl className="case-measurements">
+                {caseStudy.example.measurements.map(({ label, value }) => (
+                  <div key={label}>
+                    <dt>{label}</dt>
+                    <dd>{value}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
             <p className="section-intro">{caseStudy.example.description}</p>
           </>
         )}

@@ -370,6 +370,27 @@
   color: var(--muted);
   margin-bottom: 24px;
 }
+.case-measurements {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr));
+  gap: 8px;
+  margin: 0 0 16px;
+}
+.case-measurements > div {
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+}
+.case-measurements dt {
+  color: var(--muted);
+}
+.case-measurements dd {
+  margin: 0;
+  color: var(--accent);
+  font-size: 20px;
+  font-weight: 600;
+}
 .certificate-list {
   list-style: none;
   padding: 0;
