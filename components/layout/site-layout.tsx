@@ -97,7 +97,7 @@ export function SiteLayout({
               "@id": siteUrl + "/#website",
               url: siteUrl,
               name: "Lucas Estrela",
-              inLanguage: "pt-BR",
+              inLanguage: ["pt-BR", "en"],
               publisher: { "@id": siteUrl + "/#person" },
             },
           ]

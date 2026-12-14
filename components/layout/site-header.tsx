@@ -3,6 +3,7 @@ import { MapPin } from "lucide-react";
 import { ProfilePhoto } from "@/components/profile/profile-photo";
 import { profile } from "@/content/portfolio";
 import { localizedPath, type Locale } from "@/lib/localization";
+import { LanguageToggle } from "./language-toggle";
 
 export function SiteHeader({ locale }: { locale: Locale }) {
   const isEnglish = locale === "en";
@@ -30,6 +31,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
             <MapPin size={15} aria-hidden="true" />
             {isEnglish ? "Cuiabá, MT · Brazil" : profile.location}
           </span>
+          <LanguageToggle locale={locale} />
         </div>
       </div>
     </header>
