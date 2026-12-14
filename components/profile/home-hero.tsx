@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowDown, ArrowRight } from "lucide-react";
 import { ProfilePhoto } from "@/components/profile/profile-photo";
 import { Button } from "@/components/ui/button";
-import { profile } from "@/content/portfolio";
+import { profile, serviceCoverage } from "@/content/portfolio";
 import { localizedPath, type Locale } from "@/lib/localization";
 
 const heroCopy = {
@@ -10,11 +10,10 @@ const heroCopy = {
     location: profile.location,
     role: "Dev full stack",
     focus: "com foco em integrações, automação e IA aplicada",
-    description:
-      "Desenvolvo sites, aplicativos e sistemas. Gosto de acompanhar o fluxo inteiro, da interface que a pessoa usa aos dados que circulam entre os sistemas.",
+    description: `Crio sites, aplicativos e sistemas web. Também integro APIs e automatizo processos. ${serviceCoverage}`,
     projects: "Ver projetos em destaque",
     contact: "Conversar sobre um projeto",
-    services: "Conheça meus serviços de desenvolvimento web e mobile",
+    services: "Conheça meus serviços de criação de sites, apps e sistemas",
   },
   en: {
     location: "Cuiabá, MT · Brazil",

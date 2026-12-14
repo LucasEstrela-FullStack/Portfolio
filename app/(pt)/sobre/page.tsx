@@ -5,11 +5,14 @@ import { PageSchema } from "@/components/seo/structured-data";
 import { PageHeading } from "@/components/ui/page-heading";
 import { educationInstitutions, profile } from "@/content/portfolio";
 import { pageMetadata } from "@/lib/metadata";
+import { servicePath } from "@/lib/routes";
+
 export const metadata = pageMetadata(
   "Sobre, formação e Currículo Lattes",
-  "Conheça Lucas Abreu Estrela, desenvolvedor full stack em Cuiabá. Veja sua formação em Engenharia de Software, seus projetos e o Currículo Lattes.",
+  `${profile.name}, desenvolvedor web e mobile em Cuiabá, MT. Conheça meu trabalho com React, Next.js e React Native, minha formação e meu Currículo Lattes.`,
   "/sobre",
 );
+
 export default function AboutPage() {
   return (
     <>
@@ -17,7 +20,7 @@ export default function AboutPage() {
       <PageHeading
         eyebrow="Além do código"
         title={profile.name}
-        description="Soluções web e mobile, integrações e IA nos processos · Engenharia de Software."
+        description={`${profile.role} · ${profile.location}`}
       />
       <div className="about-portrait">
         <ProfilePhoto size={180} aboveFold />
@@ -37,10 +40,17 @@ export default function AboutPage() {
         </p>
         <h2>O que faço como dev full stack</h2>
         <p>
-          No front-end, uso React e Next.js. No back-end, desenvolvo APIs com
-          Node.js e conecto bancos de dados. Para apps mobile, uso React Native
-          e Expo. Nos sistemas empresariais, trabalho com SQL, TOTVS Protheus e
-          integrações entre sistemas.
+          Em projetos web, desenvolvo a interface com React e Next.js e uso
+          Node.js para criar APIs e conectar bancos de dados. Para aplicativos
+          mobile, trabalho com React Native e Expo. Em sistemas empresariais,
+          uso SQL e TOTVS Protheus e trabalho com integrações entre sistemas.
+        </p>
+        <p>
+          Se você tem um projeto em mente, veja meus{" "}
+          <Link href={servicePath}>
+            serviços de desenvolvimento de software
+          </Link>
+          .
         </p>
         <p>
           Gosto de trabalhar com IA, treinar modelos e testar soluções para

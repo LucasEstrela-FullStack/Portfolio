@@ -9,8 +9,8 @@ import { CaseFeature } from "@/components/projects/case-feature";
 import { pageMetadata } from "@/lib/metadata";
 
 const featuredId = "projetos-em-destaque";
-const homeTitle = "Dev full stack em Cuiabá, MT";
-const homeDescription = `${profile.name}, desenvolvedor full stack em Cuiabá, MT. Crio sites, apps e sistemas e trabalho com APIs, automação e IA aplicada.`;
+const homeTitle = "Desenvolvedor full stack em Cuiabá, MT";
+const homeDescription = `${profile.name}, desenvolvedor full stack em Cuiabá, MT. Crio sites, aplicativos e sistemas web, integro APIs e automatizo processos.`;
 
 export const metadata = {
   ...pageMetadata(homeTitle, homeDescription, "/"),
