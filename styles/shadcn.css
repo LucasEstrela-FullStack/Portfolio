@@ -5,14 +5,10 @@
   --color-card-foreground: var(--text);
   --color-primary: var(--accent);
   --color-primary-foreground: var(--background);
-  --color-secondary: var(--surface-hover);
-  --color-secondary-foreground: var(--text);
   --color-muted-foreground: var(--muted);
   --color-accent: var(--surface-hover);
   --color-accent-foreground: var(--text);
   --color-border: var(--border);
   --color-input: var(--border);
   --color-ring: var(--accent);
-  --color-destructive: #b91c1c;
-  --color-destructive-foreground: #ffffff;
 }
