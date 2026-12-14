@@ -7,8 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "format": "prettier --write app components content lib styles README.md CONTENT-SOURCES.md package.json",
-    "format:check": "prettier --check app components content lib styles README.md CONTENT-SOURCES.md package.json"
+    "format": "prettier --write --end-of-line auto app components content lib styles README.md README.pt-BR.md package.json",
+    "format:check": "prettier --check --end-of-line auto app components content lib styles README.md README.pt-BR.md package.json"
   },
   "dependencies": {
     "@fontsource/geist-mono": "^5.3.0",
