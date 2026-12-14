@@ -1,3 +1,10 @@
+export const serviceCoverage = "Atendo on-line em todo o Brasil e no exterior.";
+
+export const educationInstitutions = {
+  current: "UniSenai — Centro Universitário",
+  technical: "Fatec Senai Mato Grosso",
+} as const;
+
 export const profile = {
   name: "Lucas Abreu Estrela",
   shortName: "Lucas Estrela",
@@ -9,6 +16,7 @@ export const profile = {
   whatsapp: "https://wa.me/5565981351565",
   github: "https://github.com/LucasEstrela-FullStack",
   linkedin: "https://www.linkedin.com/in/lucas-abreu-estrela/",
+  lattes: "https://lattes.cnpq.br/1736536373772473",
 };
 
 // inMoreMenu: no celular, o item sai da barra inferior e vai para o menu "Mais".
@@ -246,19 +254,19 @@ export const experience = [
     period: "AGO 2026 — ATUAL",
     title: "Desenvolvedor Full Stack · WCOGEO",
     description:
-      "Desenvolvimento de soluções internas, integrações e automações para geotecnologia e infraestrutura. APIs com Node.js e Fastify, dashboards em React e dados em PostgreSQL.",
+      "Desenvolvi APIs em Node.js e Fastify, painéis em React e automações para fluxos de dados geoespaciais com PostgreSQL. Também trabalhei em integrações de sistemas internos para geotecnologia e infraestrutura.",
   },
   {
     period: "ABR — JUL 2026",
     title: "Analista de Sistemas · oneinsight",
     description:
-      "Validação funcional e de APIs REST, investigação de falhas e acompanhamento de correções entre homologação e produção, em colaboração com desenvolvimento e QA.",
+      "Validei funcionalidades e APIs REST, investiguei falhas e acompanhei correções da homologação à produção com desenvolvimento e garantia da qualidade (QA).",
   },
   {
     period: "NOV 2024 — MAR 2026",
     title: "Sistemas · Agro Amazônia",
     description:
-      "Trajetória de Aprendiz em TI Sistemas a Assistente de Suporte a Sistemas. Sustentação do TOTVS Protheus, ADVPL, SQL, integrações e apoio a testes e entregas.",
+      "Passei de aprendiz em tecnologia da informação (TI) a assistente de suporte a sistemas. Atuei na sustentação do ERP TOTVS Protheus, um sistema de gestão empresarial, com ADVPL e SQL. Também trabalhei com integrações, testes e entregas.",
   },
   {
     period: "OUT 2023 — DEZ 2024",
@@ -270,19 +278,34 @@ export const experience = [
 
 export const toolGroups = [
   {
+    title: "Linguagens",
+    description:
+      "Linguagens usadas em aplicações web, automações, robótica e sistemas empresariais.",
+    tools: ["TypeScript", "JavaScript", "Python", "Java", "SQL", "ADVPL"],
+  },
+  {
     title: "Interfaces",
-    description: "Aplicações para navegador e celular.",
-    tools: ["TypeScript", "React", "Next.js", "React Native", "Expo"],
+    description: "Front-end para aplicações web e mobile.",
+    tools: ["React", "Next.js", "React Native", "Expo"],
   },
   {
     title: "APIs e integrações",
-    description: "Regras de negócio e sistemas conectados.",
-    tools: ["Node.js", "Fastify", "PHP / Laravel", "TOTVS Protheus", "ADVPL"],
+    description:
+      "Back-end para regras de negócio, APIs REST e integrações entre sistemas.",
+    tools: ["Node.js", "Fastify", "FastAPI", "PHP / Laravel", "TOTVS Protheus"],
   },
   {
     title: "IA e automação",
-    description: "Modelos de linguagem aplicados a etapas do processo.",
-    tools: ["Python", "Gemini", "Vercel AI SDK", "PyTorch"],
+    description:
+      "Modelos de linguagem de grande porte (LLMs), busca em documentos com RAG e visão computacional.",
+    tools: [
+      "Ollama",
+      "Qdrant",
+      "Inngest",
+      "Gemini",
+      "Vercel AI SDK",
+      "PyTorch",
+    ],
   },
   {
     title: "Dados",

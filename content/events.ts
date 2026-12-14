@@ -1,3 +1,5 @@
+import { profile } from "./portfolio";
+
 export type EventPhoto = {
   src: string;
   width: number;
@@ -10,14 +12,60 @@ export type PortfolioEvent = {
   year: string;
   category: string;
   description: string;
-  takeaway: string;
+  takeaway?: string;
   source: string;
+  sourceLabel?: string;
   photos: EventPhoto[];
 };
 
 // Relatos e imagens das publicações do próprio Lucas no LinkedIn, consultados em 11/09/2026.
 // O ano identifica a edição; não representa uma data exata inferida da publicação.
 export const events: PortfolioEvent[] = [
+  {
+    slug: "hackathon-sesi-experience",
+    name: "Hackathon SESI Experience",
+    year: "2026",
+    category: "Hackathon · GapWise · 1º lugar em equipe",
+    description:
+      "Minha equipe, a FiveWise, conquistou o primeiro lugar com o GapWise. Contribuí com a API de integração do protótipo, que organizava dados de afastamento para visualizar indicadores por setor, cargo e causa.",
+    source:
+      "https://sesimt.ind.br/noticias/6737/time-vencedor-do-hackathon-sesi-experience-garante-vaga-em-missao-tecnica-internacional-para-lisboa",
+    sourceLabel: "Ver resultado e depoimento no SESI MT",
+    photos: [],
+  },
+  {
+    slug: "web-summit-lisboa",
+    name: "Web Summit Lisboa",
+    year: "2026",
+    category: "Conferência · Missão técnica",
+    description:
+      "Participei presencialmente do Web Summit em Lisboa como integrante da equipe FiveWise na missão técnica do Sebrae Mato Grosso.",
+    source: profile.lattes,
+    sourceLabel: "Consultar registro no Lattes",
+    photos: [],
+  },
+  {
+    slug: "hackalucas",
+    name: "HackaLucas · HackStars Batch #4",
+    year: "2026",
+    category: "Hackathon · Desafio Sicredi · 4º lugar em equipe",
+    description:
+      "Meu time ficou em quarto lugar com um protótipo para acompanhar pendências contábeis no desafio proposto pelo Sicredi.",
+    source: profile.lattes,
+    sourceLabel: "Consultar registro no Lattes",
+    photos: [],
+  },
+  {
+    slug: "nasa-space-apps-2026",
+    name: "NASA Space Apps Challenge 2026",
+    year: "2026",
+    category: "Hackathon · Sulco (Data Beat) · 2º lugar em Cuiabá",
+    description:
+      "Minha equipe, Data Beat, ficou em segundo lugar em Cuiabá com o Sulco, que transforma anomalias de temperatura da NASA em áudio.",
+    source: "https://www.spaceappschallenge.org/2026/find-a-team/data-beat/",
+    sourceLabel: "Ver página oficial da equipe na NASA",
+    photos: [],
+  },
   {
     slug: "hackstars",
     name: "HackStars Batch #2",
