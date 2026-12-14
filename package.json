@@ -11,7 +11,7 @@
     "format:check": "prettier --check --end-of-line auto app components content lib styles README.md README.pt-BR.md package.json"
   },
   "dependencies": {
-    "@fontsource/geist-mono": "^5.3.0",
+    "@fontsource-variable/geist-mono": "^5.3.1",
     "@radix-ui/react-slot": "^1.3.3",
     "@vercel/analytics": "^2.0.1",
     "@vercel/speed-insights": "^2.0.0",
